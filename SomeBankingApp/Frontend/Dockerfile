@@ -1,12 +1,14 @@
 # ---Build stage ---
 FROM node AS build
-WORKDIR /app
-# copiamo il contesto
-COPY . .
+
+RUN apt-get update && apt-get install -y git 
+RUN git clone https://github.com/mmenapace/SomeBankingApp /src
+
+WORKDIR /src/frontend
+
 RUN npm i
-# dentro la cartella ./node_modules/.bin troviamo l'eseguibile di ng
 RUN ./node_modules/.bin/ng build
 
 # --- Runtime stage ---
 FROM nginx
-COPY --from=build /app/dist/SomeBankingFrontend/browser /usr/share/nginx/html
+COPY --from=build /src/frontend/dist/*/browser /usr/share/nginx/html
