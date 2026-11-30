@@ -1,7 +1,7 @@
 FROM python
 
 RUN apt-get update && apt-get install -y git 
-RUN git clone https://github.com/mmenapace/SomeBankingApp /src
+RUN git clone -b develop https://github.com/mmenapace/SomeBankingApp /src
 
 WORKDIR /src/backend
 
